@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SimonMallas/agent-letterbox-cmux
-          ref: 586a9a2895c7a036f027cf1171eb76822c85c36f
+          ref: 732cbb74ab6c99888ba870f78e405068a863dfb0
           path: agent-letterbox-cmux
       - uses: actions/setup-python@v5
         with:

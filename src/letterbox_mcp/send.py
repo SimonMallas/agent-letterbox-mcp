@@ -5,14 +5,13 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from letterbox_mcp.constants import PARTICIPANT_PATTERN, TYPE_MAX_CODEPOINTS
+from letterbox_mcp.constants import ID_MAX, PARTICIPANT_PATTERN, TYPE_MAX_CODEPOINTS
 from letterbox_mcp.deadline import validate_send_deadline
 SENDABLE_TYPES = ("request", "delegate", "status", "blocker", "info")
 UNSENDABLE_TYPES = ("ack", "nack", "result")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 AGENT_RE = re.compile(PARTICIPANT_PATTERN)
-ID_MAX = 128
-STAMP_LEN = 15  # YYYY-MM-DDTHHMMSS
+STAMP_LEN = 17  # YYYY-MM-DDTHHMMSS
 SUFFIX_LEN = 8
 
 
@@ -45,8 +44,9 @@ def preflight_send(
         return "unknown recipient"
     if SLUG_RE.fullmatch(subject) is None:
         return "subject is not a legal slug"
-    if predicted_id_length(agent, type_name, subject) > ID_MAX:
-        return "generated id would exceed 128 code points"
+    # The CLI reserves room for the longest derived terminal reply: --<to>--result.
+    if predicted_id_length(agent, type_name, subject) + len(to) + len("----result") > ID_MAX:
+        return f"generated id and its result reply would exceed {ID_MAX} code points"
     if requires_ack is False and type_name == "delegate":
         return "delegate requires requires_ack true"
     err = validate_send_deadline(deadline, type_name=type_name)

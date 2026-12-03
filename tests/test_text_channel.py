@@ -43,6 +43,23 @@ def test_check_text_carries_triage_fields(client, mailbox):
     assert row.split()[-1].endswith("m") or row.split()[-1].endswith("h") or row.split()[-1].endswith("d")
 
 
+def test_external_sender_is_visible_in_check_and_read(client, mailbox):
+    ident = live_id("external")
+    write_letter(mailbox, ident, "outside message", from_agent="outside-bridge", type_name="request")
+    assert not (mailbox / "outside-bridge").exists()
+    _init(client)
+    check = client.request("tools/call", {"name": "letterbox_check", "arguments": {}})
+    assert check["result"]["isError"] is False
+    ref = next(item for item in check["result"]["structuredContent"]["letters"] if item["id"] == ident)
+    assert (ref["from"], ref["type"], ref["state"]) == ("outside-bridge", "request", "open")
+    assert "outside-bridge" in _text(check)
+    read = client.request("tools/call", {"name": "letterbox_read", "arguments": {"id": ident}})
+    assert read["result"]["isError"] is False
+    envelope = read["result"]["structuredContent"]
+    assert (envelope["from"], envelope["type"], envelope["state"]) == ("outside-bridge", "request", "open")
+    assert json.loads(_text(read))["from"] == "outside-bridge"
+
+
 def test_footer_sixty_and_three(client, mailbox):
     for i in range(60):
         write_letter(mailbox, live_id(f"s{i:02d}{i:02d}"), "x")

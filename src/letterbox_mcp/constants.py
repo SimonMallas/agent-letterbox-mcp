@@ -4,7 +4,8 @@ PROTOCOL_VERSION = "2025-11-25"
 SERVER_NAME = "letterbox-mcp"
 SERVER_VERSION = "0.1.0"
 
-ID_PATTERN = r"^[A-Za-z0-9_.:-]{1,128}$"
+ID_MAX = 243
+ID_PATTERN = rf"^[A-Za-z0-9_.:-]{{1,{ID_MAX}}}$"
 
 # Documented source set. Never enforced: type is carried verbatim.
 LETTER_TYPES = (

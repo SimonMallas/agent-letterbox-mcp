@@ -470,6 +470,8 @@ def _letter_epoch(ident: str, mtime: int) -> int:
 
 
 def _compact_to_epoch(stamp: str) -> int | None:
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{6}", stamp):
+        return None
     try:
         dt = datetime.strptime(stamp, "%Y-%m-%dT%H%M%S").replace(tzinfo=timezone.utc)
         return int(dt.timestamp())
@@ -479,11 +481,10 @@ def _compact_to_epoch(stamp: str) -> int | None:
 
 def _iso_to_epoch(raw: str) -> int | None:
     raw = raw.strip()
-    compact = raw.replace(":", "")
-    if compact.endswith("Z"):
-        compact = compact[:-1]
-    if len(compact) >= 15 and compact[10] == "T":
-        return _compact_to_epoch(compact[:15])
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z?", raw):
+        return _compact_to_epoch(raw.rstrip("Z").replace(":", ""))
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{6}Z?", raw):
+        return _compact_to_epoch(raw.rstrip("Z"))
     return None
 
 

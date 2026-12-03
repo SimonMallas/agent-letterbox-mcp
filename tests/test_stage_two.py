@@ -187,7 +187,7 @@ def test_file_non_task_and_repeat(client, mailbox):
 def test_subject_overflow_refused_before_cli(client, mailbox):
     _init(client)
     before = _snapshot(mailbox)
-    subject = "s" * 120
+    subject = "s" * 220
     result = client.request(
         "tools/call",
         {
@@ -534,8 +534,8 @@ def test_reply_static_symlink_inbox_refused(client, mailbox, tmp_path):
 
 
 def test_derived_reply_id_overflow_refused_all_actions(client, mailbox):
-    ident = ("2026-09-20T150000-beta-info-" + ("x" * 128))[:128]
-    assert len(ident) == 128
+    ident = ("2026-09-20T150000-beta-info-" + ("x" * 243))[:243]
+    assert len(ident) == 243
     write_letter(mailbox, ident, "q", type_name="info")
     _init(client)
     before = _snapshot(mailbox)
