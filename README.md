@@ -99,6 +99,22 @@ Verify what will actually run:
 git rev-parse HEAD && git status --short   # record both; status must be empty
 ```
 
+## Container (stdio)
+
+Build locally with Docker: `docker build -t letterbox-mcp:local .`. The image installs the locked Python dependencies and runs as UID/GID 65532, without embedding a mailbox, helper or credentials. Pass stdio through with `-i` (do not allocate a TTY):
+
+```bash
+docker run --rm -i --network none \
+  --mount type=bind,src=/absolute/path/to/box,dst=/box \
+  --mount type=bind,src=/absolute/path/to/agent-letterbox,dst=/opt/letterbox,readonly \
+  -e LETTERBOX_CLI=/opt/letterbox/bin/letterbox \
+  letterbox-mcp:local --mailbox /box --agent your-registered-seat
+```
+
+Use a reviewed, manifest-verified **Linux-compatible** CLI installation, including its sibling files; the image does not include the helper. The mailbox must already be initialized, the seat registered, and its files writable by the container user. Adapt the runtime UID/GID and mount permissions to your host if necessary. Helper dependencies and paths must also work inside the container. Apply the same single-writer and supervised-write rules as for a host installation.
+
+The mounted mailbox supplies the durable letters. A container does not connect the helper to a host terminal's doorbell: delivery of a durable letter does not mean the host terminal was rung. The MCP host itself is pull-only. Container support has not been validated with every Letterbox edition or host environment.
+
 ## Configuring a host — Claude Desktop example
 
 Config: `~/Library/Application Support/Claude/claude_desktop_config.json` (mode 600). **Back it up first** (`cp -p` to
