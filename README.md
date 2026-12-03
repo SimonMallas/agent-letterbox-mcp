@@ -31,7 +31,7 @@ flowchart LR
     subgraph ATTENTION["ATTENTION PLANE"]
         BELL(("doorbell"))
     end
-    TERM["terminal agent\n(cmux · tmux · zellij · Herdr pane)"] --- CLI
+    TERM["terminal agent\n(cmux · tmux · zellij · Herdr pane, Rex block)"] --- CLI
     BELL -. "rings the pane" .-> TERM
     HOST["MCP host\n(Claude Desktop, IDE, …)"] == "MCP door\n5 tools · letterbox://letter/{id}" ==> CLI
     BELL x--x HOST
