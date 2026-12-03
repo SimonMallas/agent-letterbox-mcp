@@ -1,6 +1,8 @@
-# Letterbox MCP door
+# Agent Letterbox MCP door
 
-![One mail system, two ways in](docs/assets/hero.png)
+<!-- mcp-name: io.github.simonmallas/agent-letterbox-mcp -->
+
+![One mail system, two ways in](https://raw.githubusercontent.com/SimonMallas/agent-letterbox-mcp/master/docs/assets/hero.png)
 
 **Give any MCP app a seat at your agent team's mailbox.**
 
@@ -81,6 +83,8 @@ MCP may expose the durable plane. It must never collapse the two.
 
 ## Install
 
+The PyPI distribution is `agent-letterbox-mcp`; its command remains `letterbox-mcp`. To run that command with uv, use `uvx --from agent-letterbox-mcp letterbox-mcp --mailbox /path/to/box --agent alpha`.
+
 Install into **its own worktree with its own venv** — never a development checkout's editable install (an editable
 install runs whatever uncommitted files the dev repo carries; the stage-3 checklist requires evidence of which code
 will run).
@@ -95,7 +99,7 @@ Verify what will actually run:
 
 ```bash
 .venv/bin/python -c 'import letterbox_mcp; print(letterbox_mcp.__file__)'   # a path INSIDE this worktree
-.venv/bin/pip show letterbox-mcp     # must NOT name a dev repo as an editable location
+.venv/bin/pip show agent-letterbox-mcp     # must NOT name a dev repo as an editable location
 git rev-parse HEAD && git status --short   # record both; status must be empty
 ```
 

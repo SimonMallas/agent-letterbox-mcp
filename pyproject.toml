@@ -3,15 +3,30 @@ requires = ["hatchling==1.32.3"]
 build-backend = "hatchling.build"
 
 [project]
-name = "letterbox-mcp"
+name = "agent-letterbox-mcp"
 version = "0.1.0"
-description = "MCP tools for reading and handling Letterbox letters. CLI and files stay canonical."
+description = "MCP tools for reading and handling Agent Letterbox letters."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+]
 dependencies = [
     "mcp==1.30.0",
 ]
+
+[project.urls]
+Homepage = "https://agentletterbox.com"
+Repository = "https://github.com/SimonMallas/agent-letterbox-mcp"
+Changelog = "https://github.com/SimonMallas/agent-letterbox-mcp/blob/master/CHANGELOG.md"
+Issues = "https://github.com/SimonMallas/agent-letterbox-mcp/issues"
 
 [project.optional-dependencies]
 dev = ["pytest==8.4.2"]
@@ -22,3 +37,10 @@ letterbox-mcp = "letterbox_mcp.__main__:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/letterbox_mcp"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/letterbox_mcp", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml", "server.json"]
+exclude = ["/.gitignore"]

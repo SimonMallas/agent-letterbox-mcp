@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.simonmallas/agent-letterbox-mcp",
+  "title": "Agent Letterbox MCP",
+  "description": "Read and handle Agent Letterbox letters through MCP.",
+  "repository": {
+    "url": "https://github.com/SimonMallas/agent-letterbox-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agent-letterbox-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
