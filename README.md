@@ -1,6 +1,6 @@
 # Agent Letterbox MCP door
 
-<!-- mcp-name: io.github.simonmallas/agent-letterbox-mcp -->
+<!-- mcp-name: io.github.SimonMallas/agent-letterbox-mcp -->
 
 ![One mail system, two ways in](https://raw.githubusercontent.com/SimonMallas/agent-letterbox-mcp/master/docs/assets/hero.png)
 
